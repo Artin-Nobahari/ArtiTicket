@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Shopping cart" %}{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-4xl px-4 py-10">
+    <h1 class="mb-6 text-2xl font-bold">{% trans "Shopping cart" %}</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="mb-3 rounded-lg bg-gray-100 p-3" role="status">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    {% if cart|length %}
+        <div class="space-y-4">
+            {% for item in cart %}
+                <article class="flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4">
+                    <div>
+                        <h2 class="font-semibold">{{ item.ticket.session.event.title }}</h2>
+                        <p>{{ item.ticket.title }} — {{ item.ticket.session.title }}</p>
+                        <p>{{ item.price }} × {{ item.quantity }} = {{ item.total_price }}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <form method="post" action="{% url 'cart:update' item.ticket.id %}" class="flex gap-2">
+                            {% csrf_token %}
+                            <label class="sr-only" for="quantity-{{ item.ticket.id }}">{% trans "Quantity" %}</label>
+                            <input id="quantity-{{ item.ticket.id }}" type="number" name="quantity" min="1" max="{{ item.ticket.remaining_capacity }}" value="{{ item.quantity }}" class="w-20 rounded border p-2">
+                            <button type="submit" class="rounded bg-gray-800 px-3 py-2 text-white">{% trans "Update" %}</button>
+                        </form>
+                        <form method="post" action="{% url 'cart:remove' item.ticket.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="rounded border px-3 py-2">{% trans "Remove" %}</button>
+                        </form>
+                    </div>
+                </article>
+            {% empty %}
+                <p>{% trans "Your cart is empty." %}</p>
+            {% endfor %}
+        </div>
+
+        <p class="mt-6 text-xl font-bold">{% trans "Total" %}: {{ cart.get_total_price }}</p>
+        <form method="post" action="{% url 'cart:clear' %}" class="mt-4">
+            {% csrf_token %}
+            <button type="submit" class="rounded border px-4 py-2">{% trans "Clear cart" %}</button>
+        </form>
+    {% else %}
+        <p>{% trans "Your cart is empty." %}</p>
+    {% endif %}
+</section>
+{% endblock %}
