@@ -1,13 +1,13 @@
 from django.urls import path
 
-from .views import *
+from . import views
 
 app_name = "cart"
 
 urlpatterns = [
-    path("", carts, name="carts"),
-    path("add/<int:id>/", add, name="add"),
-    path("remove/<int:id>/", remove, name="remove"),
-    path("update/<int:id>/", update, name="update"),
-    path("clear/", clear, name="clear"),
+    path("", views.carts, name="carts"),
+    path("add/<int:id>/", views.add, name="add"),
+    path("remove/<int:id>/", views.remove, name="remove"),
+    path("update/<int:id>/", views.update, name="update"),
+    path("clear/", views.clear, name="clear"),
 ]
