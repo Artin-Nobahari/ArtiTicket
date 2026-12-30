@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+
+{% block description %}{% blocktrans %}cart items{% endblocktrans %}{% endblock description %}
+{% block robots %}noindex, nofollow{% endblock robots %}
+{% block title %}{% trans "cart" %}{% endblock title %}
+
+{% block content %}
+<div class="flex flex-col gap-4">
+
+    {% extends "core/header.html" %}
+    
+    <main>
+        <section id="cart">
+            {% for item in items %}
+                <!-- cart items -->
+                <div>
+
+                </div>
+            {% endfor %}        
+        </section>
+    </main>
+
+</div>
+{% endblock content %}

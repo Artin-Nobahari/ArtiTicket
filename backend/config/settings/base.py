@@ -31,7 +31,7 @@ SECRET_KEY = os.getenv("SECRET_KEY", get_random_secret_key())
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", [])
 
 
 # Application definition
@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "django_vite",
     # apps
     "apps.core.apps.CoreConfig",
+    "apps.category.apps.CategoryConfig",
     "apps.event.apps.EventConfig",
     "apps.dashboard.apps.DashboardConfig",
     "apps.payment.apps.PaymentConfig",

@@ -1,8 +1,3 @@
-// style css
-import "./style.css";
-
-// htmx
-import "./assets/js/htmx.js";
-
-// alpine
-import "./assets/js/alpine.js";
+import "./js/theme.js";
+import "./js/components/modal.js";
+import "./js/alpine.js";

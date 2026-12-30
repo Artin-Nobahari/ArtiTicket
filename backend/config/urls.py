@@ -28,9 +28,11 @@ urlpatterns = [
 urlpatterns += i18n_patterns(
     path("admin/", admin.site.urls),
     path("", include("apps.core.urls")),
+    path("category/", include("apps.category.urls")),
     path("event/", include("apps.event.urls")),
-    path("dashboard/", include("apps.dashboard.urls")),
+    path("cart/", include("apps.cart.urls")),
     path("payment/", include("apps.payment.urls")),
+    path("dashboard/", include("apps.dashboard.urls")),
 )
 
 if settings.DEBUG == True:

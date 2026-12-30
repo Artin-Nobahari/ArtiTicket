@@ -1,0 +1,36 @@
+<div x-data
+     x-show="$store.modal.open"
+     x-cloak
+     x-transition:enter="transition ease-out duration-200"
+     x-transition:enter-start="opacity-0 scale-0 -translate-y-2"
+     x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+     x-transition:leave="transition ease-in duration-150"
+     x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+     x-transition:leave-end="opacity-0 scale-0 -translate-y-2"
+     @keydown.escape.window="$store.modal.close()"
+     class="fixed inset-0 z-50 p-4 flex items-center justify-center bg-black/50 backdrop-blur-lg">
+    <div @click.outside="$store.modal.close()"
+         class="bg-theme-800 border border-theme-700 p-4 rounded-4xl shadow-xl w-full max-w-2xl">
+        <!-- Header -->
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-theme-700">
+            <h2 class="font-bold text-lg" x-text="$store.modal.title"></h2>
+            <button type="button"
+                    @click="$store.modal.close()"
+                    class="bg-theme-700 p-2 rounded-full border border-theme-600 hover:bg-theme-600 active:scale-95">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     class="lucide lucide-x preview-icon icon-size">
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                </svg>
+            </button>
+        </div>
+        <!-- Content -->
+        <div x-ref="modalContent"></div>
+    </div>
+</div>

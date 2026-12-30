@@ -11,33 +11,28 @@ class Cart:
     def __init__(self, request):
         self.session = request.session
 
-        cart = self.session.get(self.SESSION_KEY)
+        self.cart = self.session.get(self.SESSION_KEY, {})
 
-        if cart is None:
-            cart = self.session[self.SESSION_KEY] = {}
+    def add(self, id, quantity=1, override=False):
+        id = str(id)
 
-        self.cart = cart
-
-    def add(self, ticket_type_id, quantity=1, override_quantity=False):
-        ticket_type_id = str(ticket_type_id)
-
-        if ticket_type_id not in self.cart:
-            self.cart[ticket_type_id] = {
+        if id not in self.cart:
+            self.cart[id] = {
                 "quantity": 0,
             }
 
-        if override_quantity:
-            self.cart[ticket_type_id]["quantity"] = quantity
+        if override:
+            self.cart[id]["quantity"] = quantity
         else:
-            self.cart[ticket_type_id]["quantity"] += quantity
+            self.cart[id]["quantity"] += quantity
 
         self.save()
 
-    def remove(self, ticket_type_id):
-        ticket_type_id = str(ticket_type_id)
+    def remove(self, id):
+        id = str(id)
 
-        if ticket_type_id in self.cart:
-            del self.cart[ticket_type_id]
+        if self.cart[id]['quantity'] > 1:
+            del self.cart[id]
             self.save()
 
     def save(self):

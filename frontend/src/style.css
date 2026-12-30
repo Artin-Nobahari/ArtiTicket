@@ -24,11 +24,19 @@
   }
 
   body {
-    @apply container flex flex-col mx-auto;
+    @apply flex flex-col mx-auto overflow-x-hidden;
   }
 
   h1 {
     @apply font-black text-4xl capitalize;
+  }
+
+  h2 {
+    @apply font-bold text-3xl capitalize;
+  }
+
+  h3 {
+    @apply font-semibold text-2xl capitalize;
   }
 
   p {
@@ -38,6 +46,10 @@
   button {
     @apply cursor-pointer;
   }
+
+  input {
+    @apply px-4 py-2;
+  }
 }
 
 @theme {
@@ -45,10 +57,107 @@
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
     "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
+
+  --animate-show-top: show-top 1s ease-out forwards;
+  --animate-show-bottom: show-bottom 1s ease-out forwards;
+  --animate-show-right: show-right 1s ease-out forwards;
+  --animate-show-left: show-left 1s ease-out forwards;
+  --animate-show: show 1s ease-in forwards;
+  --animate-hide: hide 1s ease-in forwards;
+
+  @keyframes show-top {
+    from {
+      opacity: 0;
+      transform: translateY(-100%);
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+        transform: translateY(0);
+      visibility: visible;
+    }
+  }
+
+  @keyframes show-bottom {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+        transform: translateY(0);
+      visibility: visible;
+    }
+  }
+
+  @keyframes show-right {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+        transform: translateX(0);
+      visibility: visible;
+    }
+  }
+
+  @keyframes show-left {
+    from {
+      opacity: 0;
+      transform: translateX(-100%);
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+        transform: translateX(0);
+      visibility: visible;
+    }
+  }
+
+  @keyframes show {
+    from {
+      opacity: 0;
+      visibility: hidden;
+    }
+    to {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  @keyframes hide {
+    from {
+      opacity: 1;
+      visibility: visible;
+    }
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
 }
 
-@layer theme {
+@layer components {
   .text-brand {
     @apply bg-linear-to-tr from-primary-500 to-secondary-500 bg-clip-text text-transparent;
+  }
+
+  .bg-brand {
+    @apply bg-linear-120 from-primary-500 to-secondary-500;
+  }
+}
+
+@layer utilities {
+  .icon-size {
+    @apply size-6;
+  }
+  .icon-size-big {
+    @apply size-10;
+  }
+  .icon-size-small {
+    @apply size-4;
   }
 }
