@@ -49,11 +49,15 @@ INSTALLED_APPS = [
     "django_vite",
     # apps
     "apps.core.apps.CoreConfig",
+    "apps.account.apps.AccountConfig",
     "apps.category.apps.CategoryConfig",
     "apps.event.apps.EventConfig",
     "apps.dashboard.apps.DashboardConfig",
     "apps.payment.apps.PaymentConfig",
 ]
+
+# Use the custom user model from the account app.
+AUTH_USER_MODEL = "account.User"
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
